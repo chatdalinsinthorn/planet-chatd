@@ -95,6 +95,12 @@ header nav a:hover,header nav a:focus-visible{background:var(--btn)}
 .sky{position:absolute;inset:0;background:#d3f4ef;opacity:0;pointer-events:none}
 html.zoom header a{color:#2a2340}
 html.zoom header nav a{background:rgba(42,35,64,.12)}
+.ebar{position:absolute;left:0;top:0;height:58px;border-radius:20px;background:#3b3356;opacity:0;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.ring{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border:1.5px dashed #eec9ff;border-radius:50%;opacity:0;pointer-events:none;transition:opacity .2s}
+.pop.m{overflow-y:auto;overscroll-behavior:contain;transform-origin:50% 100%}
+.pop.m>*{flex-shrink:0}
+.pop .plink{align-self:flex-start}
+.pop .plink[hidden]{display:none}
 .zoomout{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:6;opacity:0;pointer-events:none;transition:opacity .3s}
 .zoomout.on{opacity:1;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.face.shake .eye{animation:none}}
@@ -142,7 +148,7 @@ dialog::backdrop{background:rgba(26,22,24,.72);backdrop-filter:blur(4px)}
 <div class="grid" aria-hidden="true"></div>
 <header>
   <a class="brand" href="#top" id="brand">Planet Chatd</a>
-  <nav aria-label="Main"><a href="https://www.figma.com/proto/5rSAAqrx4ADOzLrcsp5dGB/Work-Sample?node-id=2092-64863&amp;viewport=456%2C386%2C0.05&amp;t=DgnvE59W4uZweulJ-1&amp;scaling=contain&amp;content-scaling=fixed&amp;starting-point-node-id=2092%3A64863&amp;page-id=1%3A11" target="_blank" rel="noopener">Work</a><a href="#reach-out" id="navContact">Reach out</a></nav>
+  <nav aria-label="Main"><a id="navWork" href="https://www.figma.com/proto/5rSAAqrx4ADOzLrcsp5dGB/Work-Sample?node-id=2092-64863&amp;viewport=456%2C386%2C0.05&amp;t=DgnvE59W4uZweulJ-1&amp;scaling=contain&amp;content-scaling=fixed&amp;starting-point-node-id=2092%3A64863&amp;page-id=1%3A11" target="_blank" rel="noopener">Work</a><a href="#reach-out" id="navContact">Reach out</a></nav>
 </header>
 
 <div class="track" id="top">
@@ -171,8 +177,10 @@ dialog::backdrop{background:rgba(26,22,24,.72);backdrop-filter:blur(4px)}
       </div>
     </section>
 
+    <div class="ebar" id="ebar" aria-hidden="true"></div>
     <div id="moons"></div>
-    <div class="pop" id="pop" aria-hidden="true"><h3 id="popT"></h3><p id="popB"></p><img id="popImg" alt="" hidden><div class="car" id="popCar" hidden></div></div>
+    <div class="pop" id="pop" aria-hidden="true"><h3 id="popT"></h3><p id="popB"></p><img id="popImg" alt="" hidden><div class="car" id="popCar" hidden></div><a class="btn plink" id="popLink" target="_blank" rel="noopener" hidden></a></div>
+    <div class="ring" id="ring" aria-hidden="true"></div>
 
     <section class="card contact" id="contact" aria-label="Reach out">
       <h2>You are now leaving Planet Chatd.</h2>
@@ -202,7 +210,7 @@ const SPORTS={snow:{em:'🏂',name:'Snowboarding'},climb:{em:'🧗',name:'Climbi
 const BY_MONTH=['snow','snow','snow','climb','climb','bike','bike','bike','bike','climb','climb','snow'];
 const nowD=new Date(), monthName=nowD.toLocaleString('en-US',{month:'long'}), sportNow=SPORTS[BY_MONTH[nowD.getMonth()]];
 const MOONS = [
-  {id:'work', url:'https://www.figma.com/proto/5rSAAqrx4ADOzLrcsp5dGB/Work-Sample?node-id=2092-64863&viewport=456%2C386%2C0.05&t=DgnvE59W4uZweulJ-1&scaling=contain&content-scaling=fixed&starting-point-node-id=2092%3A64863&page-id=1%3A11', tip:'This is password protected. Please reach out if you do not have access.',     em:'✏️', label:'work',                  ang:-141.8, r:1.44, size:56,
+  {id:'work', tipM:'This is password protected and optimized for desktop. Please reach out if you do not have access.', linkLabel:'Open work sample', url:'https://www.figma.com/proto/5rSAAqrx4ADOzLrcsp5dGB/Work-Sample?node-id=2092-64863&viewport=456%2C386%2C0.05&t=DgnvE59W4uZweulJ-1&scaling=contain&content-scaling=fixed&starting-point-node-id=2092%3A64863&page-id=1%3A11', tip:'This is password protected. Please reach out if you do not have access.',     em:'✏️', label:'work',                  ang:-141.8, r:1.44, size:56,
    title:'Work', sub:'Resume and case studies',
    body:`<p>UX Lead at Studio Lafayette, and teaching Interaction Design at the School of Visual Arts.</p>
          <p>Past lives: Warner Music Group, the Farmer’s Dog, Prose, Thermo Fisher, and Walmart.</p>
@@ -221,7 +229,7 @@ const MOONS = [
   {id:'creative', nolink:true, gallery:[['creative/ceramic-vase.jpg','Glazed ceramic vase holding winterberry branches'],['creative/ceramic-cup.jpg','Blue ceramic tool cup in a pottery studio'],['creative/axon-house.jpg','Pencil axonometric cutaway drawing of a house'],['creative/perspective-street.jpg','One-point perspective drawing of a colonnaded street'],['creative/perspective-house.jpg','Two-point perspective construction drawing of a house'],['creative/dawdle-sketches.jpg','Sketchbook page of faceted furniture ideas and a sea turtle'],['creative/dawdle-paper-model.jpg','White paper model of a faceted form'],['creative/dawdle-plywood.jpg','Faceted plywood storage piece with sliding lids'],['creative/figure-drawing.jpg','Pencil figure drawing of a seated model'],['creative/octopus-watercolor.jpg','Watercolor of an octopus in a jar']], tip:"At Penn State, I studied Art History and Architecture with a focus on architectural history. I love the built environment, urban city planning, and enjoying art physically and spatially. If I'm not on an outdoorsy trip, I am most likely exploring a city through public transit or visiting an architectural landmark. My favorite paper medium is watercolor and origami. Take a look at some of the things I've made!", em:'🖍️', label:'creative outlets', ang:27.2,   r:1.2,  size:56,
    title:'Creative outlets', sub:'My Void',
    body:`<p>Random side projects, starting with My Void.</p><p class="small">This moon is waiting for its story.</p>`},
-  {id:'ai', url:'https://onlybeans.csinthorn91.chatgpt.site/', tip:"I'm sorry for wasting our water resources on silly sites like these, but I hope they make you smile.\n\nOnly Beans, a little AI experiment. Click to visit.", em:'🗿', label:'AI fun', ang:36, r:1.75, size:104,
+  {id:'ai', tipM:"I'm sorry for wasting our water resources on silly sites like these, but I hope they make you smile.\n\nOnly Beans, a little AI experiment.", linkLabel:'Visit Only Beans', url:'https://onlybeans.csinthorn91.chatgpt.site/', tip:"I'm sorry for wasting our water resources on silly sites like these, but I hope they make you smile.\n\nOnly Beans, a little AI experiment. Click to visit.", em:'🗿', label:'AI fun', ang:36, r:1.75, size:104,
    title:'AI fun', sub:'Experiments with AI',
    body:`<p>Side projects that show how I use AI in my work.</p>
          <p><b>Only Beans</b>: a site I built with AI, all about beans.</p>
@@ -266,7 +274,7 @@ $('tick').innerHTML = tk+tk;
 /* ---- layout + animation ---- */
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t*t*(3-2*t);
 let W=0,H=0,mobile=false,s=1,ox=0,oy=0;
-function measure(){W=stage.clientWidth;H=stage.clientHeight;mobile=W<760;s=Math.min(W/1440,H/1024);ox=(W-1440*s)/2;oy=(H-1024*s)/2;
+function measure(){W=stage.clientWidth;H=stage.clientHeight;mobile=W<760;$('pop').classList.toggle('m',mobile);s=Math.min(W/1440,H/1024);ox=(W-1440*s)/2;oy=(H-1024*s)/2;
   {const fs=Math.min(96,Math.round(56*(mobile?Math.min(.62,W/620):Math.max(.6,s)))-2),bx=Math.ceil(fs*1.3),h=Math.round(bx/2);
    const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='${bx}' height='${bx}'><g transform='translate(${bx} 0) scale(-1 1)'><text x='${Math.round(fs*.08)}' y='${Math.round(fs*1.02)}' font-size='${fs}'>🚀</text></g></svg>`;
    document.documentElement.style.setProperty('--ufo',`url("data:image/svg+xml,${encodeURIComponent(svg)}") ${Math.round(bx*.2)} ${Math.round(bx*.2)},auto`);}
@@ -274,7 +282,14 @@ function measure(){W=stage.clientWidth;H=stage.clientHeight;mobile=W<760;s=Math.
   else{const cw=Math.min(600,W*0.44);about.style.cssText=`left:${ox+700*s}px;top:${Math.max(70,oy+211*s)}px;width:${cw}px`;contact.style.cssText=`width:${Math.min(600,W-32)}px;left:${(W-Math.min(600,W-32))/2}px`;}
   sparkEls.forEach((el,i)=>{const [x,y,w,h]=SPARKS[i];const k=mobile?.6:Math.max(.5,s);el.style.left=(mobile?x/1440*W:ox+x*s)+'px';el.style.top=(mobile?(y/1024)*H:oy+y*s)+'px';el.style.width=w*k+'px';el.style.height=h*k+'px';});
 }
-measure(); addEventListener('resize',measure);
+/* phones: no automatic link-outs; the card's button does that */
+function setLinkMode(){moonEls.forEach((el,i)=>{const m=MOONS[i];if(!m.url)return;
+    if(mobile){el.removeAttribute('href');el.removeAttribute('target');el.setAttribute('role','button');el.tabIndex=-1;}
+    else{el.setAttribute('href',m.url);el.setAttribute('target','_blank');el.removeAttribute('role');}});
+  const nw=$('navWork');if(mobile){nw.dataset.url=nw.dataset.url||nw.getAttribute('href');nw.setAttribute('href','#work');nw.removeAttribute('target');}
+  else if(nw.dataset.url){nw.setAttribute('href',nw.dataset.url);nw.setAttribute('target','_blank');}}
+let aboutBot=0;const measureAbout=()=>{aboutBot=about.offsetTop+about.offsetHeight;};
+measure();measureAbout();setLinkMode(); addEventListener('resize',()=>{measure();measureAbout();setLinkMode();});
 
 let mx=null,my=null,hover=null,orbit=0,last=performance.now(),fx=0,fy=0,frot=0,progress=0;
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;});
@@ -298,19 +313,24 @@ function typeOut(m){clearTimeout(typeTimer);const t=m.title+(m.punct||'...'),b=m
   typeTimer=setTimeout(step,120);}
 const popImg=$('popImg');
 function setHover(id){const m=MOONS.find(x=>x.id===id);hover=m?id:null;pop.classList.toggle('on',!!m);if(m){pop.dataset.id=id;popImg.hidden=!m.img;if(m.img)popImg.src=m.img;buildCar(m);}else{pop.classList.remove('live');}
-  if(m)typeOut(m);else clearTimeout(typeTimer);}
+  if(m){const pl=$('popLink');pl.hidden=!(mobile&&m.url);if(mobile&&m.url){pl.href=m.url;pl.innerHTML=rocket+m.linkLabel+' ↗';}
+    if(mobile){pop.classList.add('live');pop.scrollTop=0;}}
+  if(m)typeOut(mobile&&m.tipM?{...m,tip:m.tipM}:m);else clearTimeout(typeTimer);}
 /* popup open/close: a gallery popup stays open while the pointer is over it */
 let closeT=null;
-const soon=()=>{clearTimeout(closeT);closeT=setTimeout(()=>{if(hover&&hover!=='zoom')setHover(null);},pop.classList.contains('live')?300:0);};
+const soon=()=>{if(mobile)return;clearTimeout(closeT);closeT=setTimeout(()=>{if(hover&&hover!=='zoom')setHover(null);},pop.classList.contains('live')?300:0);};
 const keep=()=>clearTimeout(closeT);
-moonEls.forEach(el=>{el.addEventListener('pointerenter',()=>{keep();if(hover!==el.dataset.id)setHover(el.dataset.id);});
+moonEls.forEach(el=>{el.addEventListener('pointerenter',()=>{if(mobile)return;keep();if(hover!==el.dataset.id)setHover(el.dataset.id);});
   el.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')soon();});
-  el.addEventListener('focus',()=>{keep();if(hover!==el.dataset.id)setHover(el.dataset.id);});
-  el.addEventListener('blur',()=>setTimeout(()=>{if(!pop.contains(document.activeElement)&&hover!=='zoom'&&!pop.matches(':hover'))setHover(null);},0));});
+  el.addEventListener('click',e=>{if(!mobile)return;e.preventDefault();const id=el.dataset.id;
+    if(progress<0.3)scrollTo({top:toY(0.45),behavior:reduce?'auto':'smooth'});if(hover!==id)setHover(id);});
+  el.addEventListener('focus',()=>{if(mobile)return;keep();if(hover!==el.dataset.id)setHover(el.dataset.id);});
+  el.addEventListener('blur',()=>setTimeout(()=>{if(mobile)return;if(!pop.contains(document.activeElement)&&hover!=='zoom'&&!pop.matches(':hover'))setHover(null);},0));});
 pop.addEventListener('pointerenter',keep);
 pop.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&pop.classList.contains('live'))soon();});
-pop.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(!pop.contains(a)&&!(a&&a.closest&&a.closest('.moon'))&&hover!=='zoom'&&!pop.matches(':hover'))setHover(null);},0));
-document.addEventListener('pointerdown',e=>{if(hover&&hover!=='zoom'&&!pop.contains(e.target)&&!e.target.closest('.moon'))setHover(null);});
+pop.addEventListener('focusout',()=>setTimeout(()=>{if(mobile)return;const a=document.activeElement;if(!pop.contains(a)&&!(a&&a.closest&&a.closest('.moon'))&&hover!=='zoom'&&!pop.matches(':hover'))setHover(null);},0));
+let swallow=false;
+document.addEventListener('pointerdown',e=>{if(mobile)return;if(hover&&hover!=='zoom'&&!pop.contains(e.target)&&!e.target.closest('.moon')){setHover(null);swallow=true;setTimeout(()=>swallow=false,450);}});
 /* gallery carousel */
 const car=$('popCar');let carKey=null;
 function buildCar(m){if(!m.gallery){car.hidden=true;pop.classList.remove('live');pop.setAttribute('aria-hidden','true');carKey=null;return;}
@@ -340,10 +360,16 @@ function zoomPop(on){if(on&&!zoomT)return;if(on){if(hover==='zoom')return;hover=
   else if(hover==='zoom'){hover=null;pop.classList.remove('on');clearTimeout(typeTimer);}}
 planet.addEventListener('pointerenter',()=>{if(zoomT&&zz>.8)zoomPop(true);});
 planet.addEventListener('pointerleave',()=>zoomPop(false));
-planet.addEventListener('click',()=>setZoom(!zoomT));
+planet.addEventListener('click',()=>{if(swallow){swallow=false;return;}if(mobile&&hover&&hover!=='zoom')return;setZoom(!zoomT);});
 planet.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setZoom(!zoomT);}});
 $('zoomOut').addEventListener('click',()=>{setZoom(false);planet.focus();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&zoomT&&!dlg.open)setZoom(false);});
+/* phone layout: emojis start on the planet, fall into a bar as you scroll */
+const BAR=['work','creative','knicks','sport','reading','ai'];
+const HERO={work:[-134,71,35],creative:[-14,37,38],knicks:[133,97,32],sport:[78,198,60],reading:[-96,239,39],ai:[-85,330,45]};
+const outBounce=t=>{const n=7.5625,d=2.75;if(t<1/d)return n*t*t;if(t<2/d)return n*(t-=1.5/d)*t+.75;if(t<2.5/d)return n*(t-=2.25/d)*t+.9375;return n*(t-=2.625/d)*t+.984375;};
+let openA=0;const spinAt={};
+const ebar=$('ebar'),ring=$('ring');
 function frame(now){
   const dt=Math.min(64,now-last);last=now;
   const track=$('top'); const max=track.offsetHeight-H; progress=clamp(scrollY/Math.max(1,max));
@@ -355,6 +381,11 @@ function frame(now){
   const cx=W/2, cy=mobile?H*0.5:H/2;
   let px=lerp(hx,cx,p1), py=lerp(hy,cy,p1), D=lerp(hD,cD,p1);
   px=lerp(px,cx,p2); py=lerp(py,ky,p2); D=lerp(D,kD,p2);
+  const isOpen=mobile&&hover&&hover!=='zoom';openA=reduce?(isOpen?1:0):lerp(openA,isOpen?1:0,1-Math.pow(0.002,dt/1000*1.8));
+  const barW=Math.min(W-48,360),barL=(W-barW)/2,barTop=H-129;
+  let heroTop=0;
+  if(mobile){D=W*810/390;px=W*190/390;heroTop=clamp(aboutBot-30,H*0.5,H*0.8);
+    let top=lerp(heroTop,H*0.52,p1);top=lerp(top,H*0.08,openA);top=lerp(top,H*0.22-D,p2);py=top+D/2;}
   zz=reduce?zoomT:lerp(zz,zoomT,1-Math.pow(0.02,dt/1000*2.2));const Z=ease(clamp(zz));
   const zD=Math.max(W*1.3,H*1.75);px=lerp(px,W/2,Z);py=lerp(py,zD/2+H*0.16,Z);D=lerp(D,zD,Z);$('sky').style.opacity=Z;
   $('sparks').style.opacity=1-Z;
@@ -364,19 +395,39 @@ function frame(now){
   // face follows pointer
   let tx,ty;
   if(mx===null){tx=0.12;ty=-0.24;} else {const dx=mx-px,dy=my-py,dist=Math.hypot(dx,dy)||1,k=Math.min(1,dist/(D*0.7))*0.27;tx=dx/dist*k;ty=dy/dist*k;}
-  const tr=clamp(tx/0.27,-1,1)*28;
+  let mtr=null;
+  if(mobile){tx=0.04+(mx===null?0:tx*0.3);ty=-0.36+(mx===null?0:ty*0.15);
+    const sj=BAR.indexOf(hover);if(sj>=0){const bw=Math.min(W-48,360),sx=(W-bw)/2+37+sj*((bw-74)/5),d=clamp((sx-W*190/390)/(W*0.45),-1,1);
+      tx=0.04+d*0.09;ty=-0.33;mtr=d*30;}}
+  const tr=mtr!==null?mtr:clamp(tx/0.27,-1,1)*28;
   const f=reduce?1:1-Math.pow(0.0025,dt/1000*1.6);
   fx=lerp(fx,tx,f);fy=lerp(fy,ty,f);frot=lerp(frot,tr,f);
   const lit=planet.classList.contains('lit');
   const zhx=((W*0.6-px)/(1.2*D)+0.5)*100, zhy=((H*0.42-py)/(1.2*D)+0.5)*100;
   planet.style.setProperty('--hx',lerp(50+fx*150,zhx,Z)+'%');planet.style.setProperty('--hy',lerp(50+fy*150,zhy,Z)+'%');
-  face.style.width=lerp(D*0.256,Math.min(W*0.42,208*Math.max(s,.75)*1.35),Z)+'px';
+  face.style.width=lerp(D*(mobile?0.14:0.256),Math.min(W*0.42,208*Math.max(s,.75)*1.35),Z)+'px';
   face.style.transform=`translate(-50%,-50%) translate(${fx*D*(1-Z)+(W/2-px)*Z}px,${fy*D*(1-Z)+(H/2-py)*Z}px) rotate(${lerp(frot,-45,Z)}deg)`;
 
   // moons
   if(!reduce&&!hover) orbit+=dt*0.0022;
+  let barA=0;
+  const barVis=mobile?1-ease(clamp((progress-0.7)/0.1)):1;
+  if(mobile&&barVis<0.5&&hover&&hover!=='zoom')setHover(null);
+  if(mobile){const k=W/390,kk=Math.min(1,(H-60-heroTop)/(330*k+20)),raw=clamp(progress/0.24),hx0=W*190/390;
+    const slot=j=>barL+24+13+j*((barW-48-26)/5);
+    moonEls.forEach((el,i)=>{const m=MOONS[i],j=BAR.indexOf(m.id),[dx,dy,sz]=HERO[m.id];
+      const t=reduce?(raw>0.5?1:0):clamp((raw-j*0.06)/0.62),te=ease(t);
+      const sx=hx0+dx*k,sy=heroTop+dy*k*kk,ex=slot(j),ey=barTop+29;
+      const x=lerp(sx,ex,te)+Math.sin(t*Math.PI)*14*(j%2?1:-1),y=lerp(sy,ey,outBounce(t));
+      if(t<=0||spinAt[m.id]===undefined){let a=reduce?0:((now/1000)*24)%360;if(a>180)a-=360;spinAt[m.id]=j%2?-a:a;}
+      const rot=(1-t)*(j%2?-24:24)+Math.sin(t*Math.PI)*50*(j%2?-1:1)+spinAt[m.id]*(1-te),scl=lerp(sz,26,te)/m.size;
+      el.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) rotate(${rot}deg) scale(${scl})`;
+      el.style.opacity=(1-Z)*barVis;const on=(t<0.02||t>0.95)&&Z<.1&&barVis>0.5;el.classList.toggle('on',on);el.tabIndex=on?0:-1;barA+=t/MOONS.length;});
+    ebar.style.cssText=`width:${barW}px;transform:translate(${barL}px,${barTop}px);opacity:${clamp((barA-0.55)/0.4)*(1-Z)*barVis}`;
+    const hj=BAR.indexOf(hover);ring.style.opacity=hj>=0&&Z<.1?barVis:0;if(hj>=0)ring.style.transform=`translate(${slot(hj)}px,${barTop+29}px)`;
+  } else {ebar.style.opacity=0;ring.style.opacity=0;}
   const mo=p1*(1-p2)*(1-Z), show=mo>0.6;
-  moonEls.forEach((el,i)=>{const m=MOONS[i];
+  if(!mobile)moonEls.forEach((el,i)=>{const m=MOONS[i];
     let rr=mobile?1.3+(m.r-1)*0.8:m.r; rr*=lerp(0.55,1,p1)*(1+p2*0.9);
     const a=(m.ang+orbit+progress*30)*Math.PI/180, R=(mobile?cD:810*s*0.92)/2*rr;
     const sc=mobile?Math.min(.62,W/620):Math.max(.6,s);
@@ -389,7 +440,9 @@ function frame(now){
   if(hover==='zoom'){const fr=face.getBoundingClientRect(),pw=Math.min(W-24,440);pop.style.width=pw+'px';
     const ph=pop.offsetHeight;pop.style.setProperty('--ox','50%');
     pop.style.left=clamp(fr.left+fr.width/2-pw/2,12,W-pw-12)+'px';pop.style.top=clamp(fr.top-ph-18,64,H-ph-12)+'px';}
-  else if(hover){const el=moonEls[MOONS.findIndex(m=>m.id===hover)].querySelector('.em').getBoundingClientRect();
+  else if(hover&&mobile){const pw=Math.min(W-48,420),top=Math.max(64,H*0.3),maxH=barTop-24-top;
+    pop.style.width=pw+'px';pop.style.left=(W-pw)/2+'px';pop.style.top=top+'px';pop.style.maxHeight=maxH+'px';pop.style.minHeight='';}
+  else if(hover){pop.style.maxHeight='';pop.style.minHeight='';const el=moonEls[MOONS.findIndex(m=>m.id===hover)].querySelector('.em').getBoundingClientRect();
     const pm=MOONS.find(m=>m.id===hover),pw=Math.min(mobile?W-24:(pm&&pm.w)||600,mobile?W-24:W*0.46);pop.style.width=pw+'px';
     const ph=pop.offsetHeight,gap=14,mid=el.left+el.width/2;
     let x=mid<W/2?el.right+gap:el.left-gap-pw, y=el.top+el.height*0.3;
@@ -400,10 +453,11 @@ function frame(now){
   about.style.opacity=ao*(1-Z); about.style.transform=`translateY(${-(1-ao)*40}px)`; about.style.pointerEvents=ao>.5?'auto':'none';
   const co=ease(clamp((progress-0.82)/0.16));
   contact.style.opacity=co*(1-Z); $('legal').classList.toggle('on',co>.5&&Z<.1); contact.classList.toggle('on',co>.5&&Z<.1);
-  const ctop=mobile?Math.max(ky+kD/2+24,H*0.42):oy+534*s;
+  const ctop=mobile?H*0.22+24:oy+534*s;
   contact.style.top=(ctop+(1-co)*30)+'px';
-  hint.textContent=progress<0.1?'Scroll to land ↓':'Hover a moon, or click the planet to zoom in';
-  hint.style.opacity=((progress<0.1||(progress>0.3&&progress<0.72))?1:0)*(1-Z);
+  hint.textContent=progress<0.1?'Scroll to land ↓':mobile?'Tap an emoji to explore':'Hover a moon, or click the planet to zoom in';
+  if(mobile){hint.style.bottom=(progress<0.1?56:H-barTop+12)+'px';$('legal').style.bottom=(barVis>0.5?H-barTop+8:52)+'px';}else{hint.style.bottom='';$('legal').style.bottom='';}
+  hint.style.opacity=((progress<0.1||(progress>0.3&&progress<0.72))?1:0)*(1-Z)*(isOpen?0:1);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
@@ -463,7 +517,8 @@ dlg.addEventListener('cancel',e=>{e.preventDefault();closePage();});
 const toY=p=>p*($('top').offsetHeight-H);
 function route(){const h=location.hash.slice(1);
   if(LEGAL[h]){openLegal(h);}
-  else if(MOONS.some(m=>m.id===h)){if(progress<0.3||progress>0.75)scrollTo({top:toY(0.5),behavior:'instant'});openPage(h);}
+  else if(MOONS.some(m=>m.id===h)){if(progress<0.3||progress>0.68)scrollTo({top:toY(0.5),behavior:'instant'});
+    if(mobile){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>setHover(h),60);}else openPage(h);}
   else if(h==='reach-out'){if(dlg.open)dlg.close();scrollTo({top:toY(1),behavior:reduce?'auto':'smooth'});}
   else if(h==='top'){scrollTo({top:0,behavior:reduce?'auto':'smooth'});}
 }
